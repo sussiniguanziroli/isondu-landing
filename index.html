@@ -2,22 +2,14 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="isOnDu — Monitoreo IoT, automatización y control remoto para tu industria." />
-    <meta name="theme-color" content="#0e1310" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>isOnDu · Tu tablero eléctrico, en el celular</title>
+    <meta name="description" content="isOnDu pone un equipo chico en tu tablero eléctrico: ves el consumo en vivo, recibís alarmas y manejás reconectadores, motores y capacitores desde el celular." />
+    <meta name="theme-color" content="#122e1c" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    <title>isOnDu — Soluciones IoT</title>
-    <script>
-      // Fija el tema antes de pintar para evitar el parpadeo claro/oscuro.
-      (function () {
-        var saved = localStorage.getItem('isondu-theme');
-        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>

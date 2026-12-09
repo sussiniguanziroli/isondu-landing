@@ -1,22 +1,60 @@
-# isOnDu Landing
+# Landing de isOnDu (React + Vite)
 
-Landing de servicios y productos de isOnDu (separada de IOTadmin Panel).
+Primera versión aprobada de la landing de isOnDu (antes SF LightBug), pasada a React.
 
-Stack: Vite + React + Tailwind CSS 4. Deploy en Netlify (`netlify.toml`).
+## Cómo correrla
 
 ```bash
 npm install
-npm run dev     # desarrollo
-npm run build   # genera dist/
+npm run dev      # servidor local en http://localhost:5173
+npm run build    # genera la versión final en dist/
+npm run preview  # sirve dist/ para revisarla
 ```
 
-Paleta y tipografía base en `src/index.css` (`@theme`).
+## Estructura
 
-## Variables de entorno
+```
+src/
+  App.jsx                 orden de las secciones
+  main.jsx                punto de entrada
+  styles.css              estilos globales (paleta, tipografía Manrope, layout)
+  hooks.js                useLiveKw (consumo en vivo), useReveal (animación al hacer scroll)
+  components/
+    Header.jsx            logo y menú
+    Hero.jsx              tablero + celular con valores sincronizados
+    Steps.jsx             los tres pasos
+    AppScreens.jsx        lo que se ve en la app
+    Control.jsx           maniobras remotas: abrir/cerrar, marcha/parada, conectar/desconectar
+    Support.jsx           botón de ayuda y formas de soporte
+    UseCases.jsx          plantas, cooperativas, casas
+    Device.jsx            el equipo
+    Faq.jsx               preguntas rápidas desplegables
+    Contact.jsx           formulario de demo (todavía no envía)
+    Footer.jsx
+    Logo.jsx, Illustration.jsx
+  assets/illustrations/   ilustraciones SVG (gateway, tablero, planta, cooperativa, hogar)
+```
 
-- `VITE_PLATFORM_URL` (opcional): URL de la plataforma. Por defecto `https://sflightbug.com`.
-- Contactos para demos técnicas: placeholders en `src/config.js` (`CONTACTS`).
+## Colores
 
-## Origen del estilo
+| Uso | Color |
+| --- | --- |
+| Verde profundo (fondos) | `#122e1c` |
+| Verde medio | `#3d6b48` |
+| Lima (acciones) | `#a8c93a` |
+| Verde del logo | `#84b041` |
+| Papel | `#f4f7ea` |
+| Alarmas | `#c8281c` |
 
-Basado en la landing original de IOTadmin Panel (`src/features/landing/pages/LandingPage.jsx`, eliminada en el commit `f0d12a6`): tema claro/oscuro, ES/EN, hero con dashboard en vivo y parallax, contadores, tarjetas con hover y aparición al hacer scroll.
+Las variables están al principio de `src/styles.css`, con versión para modo oscuro.
+
+## Pendiente
+
+- Conectar el formulario de demo a un destino real (`Contact.jsx`, función `onSubmit`).
+- Los valores de las pantallas son de ejemplo.
+
+## Deploy
+
+Netlify con `netlify.toml` (build `npm run build`, publica `dist/`).
+
+La versión anterior (Tailwind, ES/EN) quedó en el commit `116324a` y en la carpeta `../isondu-landing-respaldo-2026-12-09`.

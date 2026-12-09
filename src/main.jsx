@@ -1,10 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
+import { LazyMotion, domAnimation } from 'motion/react'
+import './styles.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <LazyMotion features={domAnimation} strict>
+      <App />
+    </LazyMotion>
+  </StrictMode>
 )
