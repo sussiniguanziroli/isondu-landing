@@ -1,6 +1,6 @@
 import Rail from './Rail.jsx'
 
-export default function Support() {
+export default function Support({ more }) {
   return (
 <section className="band deep" id="soporte">
   <div className="wrap sup">
@@ -29,6 +29,7 @@ export default function Support() {
         <div className="way"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#122e1c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z" /><path d="M12 10v4M12 16.5v.5" /></svg></i><div><h3>Reportar un problema</h3><p>Contás qué pasó y listo: la pantalla y el equipo se adjuntan solos.</p></div></div>
       </Rail>
       <p style={{marginTop:"28px",color:"#cfdccb"}}>En <b style={{color:"#fff"}}>Mis consultas</b> seguís cada pedido hasta que queda resuelto.</p>
+      {more && <div className="ctas">{more}</div>}
     </div>
   </div>
 </section>

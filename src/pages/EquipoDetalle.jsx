@@ -1,0 +1,80 @@
+import { Link, useParams } from 'react-router'
+import Seo from '../components/Seo.jsx'
+import PageHead from '../components/PageHead.jsx'
+import Slot from '../components/Slot.jsx'
+import CtaBand from '../components/CtaBand.jsx'
+import NotFound from './NotFound.jsx'
+import { models, uses } from '../data/content.js'
+import { art } from '../data/art.js'
+
+export default function EquipoDetalle() {
+  const { slug } = useParams()
+  const i = models.findIndex((m) => m.id === slug)
+  if (i < 0) return <NotFound />
+  const m = models[i]
+  const prev = models[(i - 1 + models.length) % models.length]
+  const next = models[(i + 1) % models.length]
+  const works = m.works.map((id) => models.find((x) => x.id === id)).filter(Boolean)
+
+  return (
+    <>
+      <Seo title={`${m.name}: ficha técnica`} description={`${m.name}, ${m.for.toLowerCase()}. ${m.text} Especificaciones, compatibilidad y servicios.`} />
+      <PageHead crumbs={[['/equipos', 'Equipos'], [`/equipos/${m.id}`, m.name]]} title={m.name} lead={m.text}>
+        <span className="todo">Ficha de ejemplo · datos a confirmar</span>
+      </PageHead>
+
+      <section className="band">
+        <div className="wrap pdp">
+          <Slot className="pdp-img" src={m.src} alt={m.name} label="Render del modelo" path={m.img} art={art[m.kind]} />
+          <div className="pdp-info">
+            <h2>Para qué sirve</h2>
+            <ul className="ticks">{m.purpose.map((p) => <li key={p}>{p}</li>)}</ul>
+            <p className="uses">Se usa en {m.uses.map((u, k) => <span key={u}>{k ? ', ' : ''}<Link to={`/soluciones#${u}`}>{uses.find((x) => x.id === u).label.toLowerCase()}</Link></span>)}.</p>
+            <div className="ctas">
+              <Link className="btn pri" to="/contacto">Pedí una cotización</Link>
+              <button className="btn ghost" type="button" disabled title="La hoja de datos todavía no está disponible">Hoja de datos (PDF) · pronto</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="band paper" id="especificaciones">
+        <div className="wrap">
+          <div className="head"><h2>Especificaciones</h2><p>Valores de ejemplo hasta publicar la hoja de datos oficial.</p></div>
+          <div className="specgrid">
+            {m.groups.map(([g, rows]) => (
+              <table className="spec" key={g}>
+                <caption>{g}</caption>
+                <tbody>{rows.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+              </table>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap pdp-rel">
+          <div>
+            <h2>Funciona con</h2>
+            <ul className="rel">
+              {works.map((w) => <li key={w.id}><Link to={`/equipos/${w.id}`}><b>{w.name}</b><span>{w.for}</span></Link></li>)}
+            </ul>
+          </div>
+          <div>
+            <h2>Servicios que lo acompañan</h2>
+            <ul className="rel">
+              {m.services.map((s) => <li key={s}><Link to="/servicios"><b>{s}</b><span>Ver el servicio</span></Link></li>)}
+            </ul>
+          </div>
+        </div>
+        <nav className="wrap pager" aria-label="Otros modelos">
+          <Link to={`/equipos/${prev.id}`} rel="prev"><span aria-hidden="true">←</span> {prev.name}</Link>
+          <Link to="/equipos">Todos los equipos</Link>
+          <Link to={`/equipos/${next.id}`} rel="next">{next.name} <span aria-hidden="true">→</span></Link>
+        </nav>
+      </section>
+
+      <CtaBand title={`¿El ${m.name} va en tu tablero?`} text="Te lo confirmamos antes de instalar: revisamos tus medidores y la conexión disponible." label="Consultá por tu instalación" />
+    </>
+  )
+}

@@ -31,13 +31,13 @@ export function useLiveKw() {
 // Aparición al hacer scroll, una sola vez por bloque. Los hermanos de un mismo grupo entran
 // en ola, con pausas que se acortan (no como metrónomo). Con "menos movimiento" solo hay
 // un fundido corto, sin desplazamiento (lo resuelve el CSS).
-const REVEAL = ['.head', '.step', '.tile', '.can>div', '.safe', '.ways .way', '.case', '.dev>*', '.q', '.ctl .phone', '.sup .phone', '.contact .grid>*']
+const REVEAL = ['.head', '.step', '.tile', '.can>div', '.safe', '.ways .way', '.case', '.dev>*', '.q', '.ctl .phone', '.sup .phone', '.contact .grid>*', '.service', '.person', '.lore', '.group', '.team-h', '.process>li', '.sol-grid>*', '.specgrid>*', '.pdp>*']
 const delayFor = (i) => {
   let d = 0
   for (let k = 0; k < i; k++) d += Math.max(20, 70 - k * 20)
   return d
 }
-export function useReveal() {
+export function useReveal(key) {
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return
     document.documentElement.classList.add('js')
@@ -63,5 +63,5 @@ export function useReveal() {
       })
     })
     return () => io.disconnect()
-  }, [])
+  }, [key])
 }
