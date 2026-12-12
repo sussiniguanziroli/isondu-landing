@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
-import { m, useScroll } from 'motion/react'
 import Logo from './Logo.jsx'
 
 // Páginas del sitio, en el orden del menú. En el celular, la barra muestra en cuál estás y abre este índice.
@@ -20,12 +19,11 @@ const activa = (pathname) => {
 }
 
 export default function Header() {
-  // Al bajar, la barra pasa a ser una capa translúcida separada del contenido.
+  // Barra: cápsula flotante de vidrio. Al bajar se vuelve un poco más opaca para que se lea sobre cualquier fondo.
   const [up, setUp] = useState(false)
   const [deep, setDeep] = useState(false)
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
-  const { scrollYProgress } = useScroll()
   const btn = useRef(null)
   const menu = useRef(null)
 
@@ -65,17 +63,15 @@ export default function Header() {
         aria-controls="indice"
         onClick={() => setOpen((o) => !o)}
       >
-        <span className="where-n" aria-hidden="true">{idx + 1}/{PAGINAS.length}</span>
         <span className="where-l" key={label}><span className="sr">Estás en: </span>{label}</span>
         <svg className="where-c" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
     </div>
     <nav aria-label="Principal">
-      {PAGINAS.slice(1, -1).map(([to, t]) => <NavLink key={to} to={to}>{t}</NavLink>)}
+      {PAGINAS.slice(0, -1).map(([to, t]) => <NavLink key={to} to={to} end={to === '/'}>{t}</NavLink>)}
       <Link className="btn pri" to="/contacto">Pedí una demo</Link>
     </nav>
   </div>
-  <m.span className="prog" aria-hidden="true" style={{ scaleX: scrollYProgress }} />
   <nav id="indice" ref={menu} className="index" data-open={open || undefined} aria-label="Páginas del sitio" inert={!open}>
     <ol>
       {PAGINAS.map(([to, t], i) => (

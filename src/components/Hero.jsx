@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
-import { m as motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { m as motion, useTransform } from 'motion/react'
 import Illustration from './Illustration.jsx'
 import { useLiveKw } from '../hooks.js'
 import { useMedia, usePointer } from '../motion.js'
+import Roll from './Roll.jsx'
 
 function Sparkline({ hist }) {
   const mn = 350, mx = 450
@@ -27,10 +28,8 @@ export default function Hero() {
   const { kw, hist } = useLiveKw()
   const hero = useRef(null)
   const board = useRef(null)
-  const reduce = useReducedMotion()
   const wide = useMedia('(min-width: 601px)')
   const { sx, sy } = usePointer(hero)
-  const { scrollYProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] })
 
   // El display del medidor dibujado en el tablero muestra el mismo valor que el celular.
   useEffect(() => {
@@ -39,7 +38,7 @@ export default function Hero() {
   }, [kw])
 
   // Profundidad: el tablero queda atrás y gira hacia el celular; el celular está más cerca.
-  // El puntero inclina las dos capas (más la cercana) y el scroll las separa (parallax).
+  // El puntero inclina las dos capas (más la cercana). Sin parallax de scroll: Inicio es sobrio a propósito.
   const bBase = wide ? 6 : 0
   const pBase = wide ? -9 : 0
   const boardRY = useTransform(sx, (v) => bBase + v * 5)
@@ -48,8 +47,6 @@ export default function Hero() {
   const phoneRX = useTransform(sy, (v) => v * -5)
   const glareX = useTransform(sx, (v) => `${v * 60}%`)
   const glareY = useTransform(sy, (v) => `${v * 40}%`)
-  const boardY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 36])
-  const phoneY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -56])
 
   return (
     <section className="band hero" id="inicio" ref={hero}>
@@ -60,8 +57,8 @@ export default function Hero() {
           <div>
             <p className="lead in-2">Ponemos un equipo chico en tu tablero. Desde ese día ves cuánto consumís, manejás tus equipos desde el celular, y te avisamos si algo falla.</p>
             <div className="ctas in-3">
-              <a className="btn pri" href="#contacto">Pedí una demo</a>
-              <a className="btn ghost" href="#como">Cómo funciona</a>
+              <a className="btn pri" href="#contacto"><Roll>Pedí una demo</Roll></a>
+              <a className="btn ghost" href="#como"><Roll>Cómo funciona</Roll></a>
             </div>
           </div>
         </div>
@@ -72,7 +69,7 @@ export default function Hero() {
         </ul>
         <div className="stage">
           <div className="lyr lyr-board in-5">
-            <motion.figure className="board shot" ref={board} style={{ rotateY: boardRY, rotateX: boardRX, y: boardY }}>
+            <motion.figure className="board shot" ref={board} style={{ rotateY: boardRY, rotateX: boardRX }}>
               <Illustration name="tablero" />
               <motion.span className="glare" aria-hidden="true" style={{ x: glareX, y: glareY }} />
               <span className="cap">Tu tablero</span>
@@ -89,7 +86,7 @@ export default function Hero() {
           <div className="lyr lyr-phone in-6">
             <motion.div
               className="phone"
-              style={{ rotateY: phoneRY, rotateX: phoneRX, y: phoneY }}
+              style={{ rotateY: phoneRY, rotateX: phoneRX }}
               role="img"
               aria-label={`La app de isOnDu en un celular: consumo ahora ${kw} kW, tensión por fase, una alarma en L2 y el botón de ayuda.`}
             >

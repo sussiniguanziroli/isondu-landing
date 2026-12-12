@@ -4,6 +4,7 @@ import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import ScrollManager from './components/ScrollManager.jsx'
 import ScrollRail from './components/ScrollRail.jsx'
+import Intro from './components/Intro.jsx'
 import Home from './pages/Home.jsx'
 const Equipos = lazy(() => import('./pages/Equipos.jsx'))
 const EquipoDetalle = lazy(() => import('./pages/EquipoDetalle.jsx'))
@@ -20,6 +21,7 @@ export default function App() {
   useReveal(pathname)
   return (
     <>
+      <Intro />
       <ScrollManager />
       <Header />
       <ScrollRail />

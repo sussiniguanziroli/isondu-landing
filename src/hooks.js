@@ -40,6 +40,8 @@ const delayFor = (i) => {
 export function useReveal(key) {
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return
+    // Inicio es sobrio a propósito: todo está en su lugar desde el principio, sin entradas al scrollear.
+    if (key === '/') return
     document.documentElement.classList.add('js')
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => {

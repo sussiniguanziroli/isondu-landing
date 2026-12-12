@@ -54,7 +54,7 @@ export default function ScrollRail() {
 
     const measure = () => {
       const H = document.documentElement.scrollHeight
-      const els = [...document.querySelectorAll('main > section')]
+      const els = [...document.querySelectorAll('main > section:not(.split), main .split [data-rail]')]
       const list = els
         .map((el) => {
           const y = el.getBoundingClientRect().top + scrollY

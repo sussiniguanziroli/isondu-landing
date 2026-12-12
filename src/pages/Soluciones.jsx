@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import Seo from '../components/Seo.jsx'
 import PageHead from '../components/PageHead.jsx'
@@ -27,31 +28,62 @@ const CASOS = [
 ]
 
 export default function Soluciones() {
+  // Recorrido panorámico: la ilustración ocupa toda la pantalla, queda anclada de fondo y cambia
+  // según el caso; las tarjetas de texto pasan por encima.
+  const [cur, setCur] = useState(0)
+  const steps = useRef([])
+  useEffect(() => {
+    // El caso activo es el último cuya tarjeta ya entró bien en pantalla.
+    // Se calcula directo en el scroll: son solo tres medidas y no depende de requestAnimationFrame.
+    const pick = () => {
+      // Se mide la tarjeta (no el bloque), así funciona igual con la tarjeta centrada (compu) o abajo (celular).
+      const line = innerHeight * 0.82
+      let k = 0
+      steps.current.forEach((el, i) => { const c = el?.firstElementChild; if (c && c.getBoundingClientRect().top <= line) k = i })
+      setCur(k)
+    }
+    pick()
+    addEventListener('scroll', pick, { passive: true })
+    addEventListener('resize', pick)
+    return () => { removeEventListener('scroll', pick); removeEventListener('resize', pick) }
+  }, [])
   return (
     <>
       <Seo title="Soluciones" description="isOnDu para plantas e industrias, cooperativas eléctricas y casas: qué problema resuelve en cada caso, con qué equipos y qué servicios." />
       <PageHead crumbs={[['/soluciones', 'Soluciones']]} title="Sirve para una casa o para toda una red" lead="Es la misma app. Cambia qué equipos ponemos y cuántos." />
-      {CASOS.map((c, k) => {
-        const eq = models.filter((m) => m.uses.includes(c.id))
-        return (
-          <section key={c.id} id={c.id} className={`band sol${k % 2 ? ' paper flip' : ''}`}>
-            <div className="wrap sol-grid">
-              <figure className="shot"><Illustration name={c.ill} /></figure>
-              <div>
-                <h2>{c.title}</h2>
-                <p className="pain">{c.pain}</p>
-                <ul className="ticks">{c.gets.map((g) => <li key={g}>{g}</li>)}</ul>
-                <dl className="sol-dl">
-                  <dt>Equipos</dt>
-                  <dd>{eq.map((m, i) => <span key={m.id}>{i ? ' · ' : ''}<Link to={`/equipos/${m.id}`}>{m.name}</Link></span>)}</dd>
-                  <dt>Servicios</dt>
-                  <dd><Link to="/servicios">{c.serv.join(' · ')}</Link></dd>
-                </dl>
-              </div>
-            </div>
-          </section>
-        )
-      })}
+      <section className="pano split" aria-label="Soluciones por tipo de cliente">
+        <div className="pano-bg">
+          {CASOS.map((c, k) => (
+            <figure key={c.id} className="pano-ill" data-on={k === cur || undefined} aria-hidden="true"><Illustration name={c.ill} /></figure>
+          ))}
+          <span className="pano-shade" aria-hidden="true" />
+          <nav className="pano-index" aria-label="Casos">
+            {CASOS.map((c, k) => (
+              <a key={c.id} href={`#${c.id}`} aria-current={k === cur || undefined} onClick={(e) => { e.preventDefault(); steps.current[k]?.scrollIntoView({ behavior: 'smooth' }) }}>{c.title}</a>
+            ))}
+          </nav>
+        </div>
+        <div className="pano-steps">
+          {CASOS.map((c, k) => {
+            const eq = models.filter((m) => m.uses.includes(c.id))
+            return (
+              <article key={c.id} id={c.id} className="pano-step" data-rail={c.title} ref={(el) => { steps.current[k] = el }}>
+                <div className="pano-card">
+                  <h2>{c.title}</h2>
+                  <p className="pain">{c.pain}</p>
+                  <ul className="ticks">{c.gets.map((g) => <li key={g}>{g}</li>)}</ul>
+                  <dl className="sol-dl">
+                    <dt>Equipos</dt>
+                    <dd>{eq.map((m, i) => <span key={m.id}>{i ? ' · ' : ''}<Link to={`/equipos/${m.id}`}>{m.name}</Link></span>)}</dd>
+                    <dt>Servicios</dt>
+                    <dd><Link to="/servicios">{c.serv.join(' · ')}</Link></dd>
+                  </dl>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </section>
       <CtaBand />
     </>
   )
