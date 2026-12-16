@@ -609,3 +609,6 @@ main > section:first-child{padding-top:calc(clamp(56px,7vw,104px) + 74px)}
 .pm-th{padding:6px 6px 5px;gap:3px}
 .pm-th img,.pm-ico3d{width:84px;height:60px}
 @media(max-width:900px){.pm-stage{aspect-ratio:1/1}.pm-th img,.pm-ico3d{width:76px;height:56px}}
+.pano-ill>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pano-ill>img{object-position:var(--pos,50% 50%)}
+@media(max-width:760px){.pano-ill>img{object-position:var(--pos-m,50% 50%)}}

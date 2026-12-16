@@ -129,7 +129,7 @@ export const models = [
       }
     ],
     "model3d": "/equipos/bichiot-bch/modelo.glb",
-    "model3dFront": 90
+    "model3dFront": 0
   },
   {
     "id": "bichiot-bcp",
@@ -269,7 +269,7 @@ export const models = [
       }
     ],
     "model3d": "/equipos/bichiot-bcp/modelo.glb",
-    "model3dFront": 90
+    "model3dFront": 0
   },
   {
     "id": "bichiot-brd",
@@ -382,7 +382,7 @@ export const models = [
       }
     ],
     "model3d": "/equipos/bichiot-brd/modelo.glb",
-    "model3dFront": 270
+    "model3dFront": 0
   },
   {
     "id": "llave-tendy",
@@ -500,7 +500,7 @@ export const models = [
       }
     ],
     "model3d": "/equipos/llave-tendy/modelo.glb",
-    "model3dFront": 270
+    "model3dFront": 0
   },
   {
     "id": "multimedidor-yvy",
@@ -627,7 +627,7 @@ export const models = [
       }
     ],
     "model3d": "/equipos/multimedidor-yvy/modelo.glb",
-    "model3dFront": 90
+    "model3dFront": 0
   }
 ]
 
