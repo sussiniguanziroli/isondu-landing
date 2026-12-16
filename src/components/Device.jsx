@@ -29,7 +29,7 @@ export default function Device() {
         <dt>Se conecta</dt><dd>Por Wi‑Fi o cable de red</dd>
         <dt>Actualizaciones</dt><dd>A distancia, sin visitas</dd>
       </dl>
-      <div className="ctas"><Link className="btn pri" to="/equipos">Ver todos los equipos</Link><Link className="btn ghost" to="/equipos/gateway">Ficha del Gateway</Link></div>
+      <div className="ctas"><Link className="btn pri" to="/equipos">Ver todos los equipos</Link><Link className="btn ghost" to="/equipos/bichiot-brd">Ficha del Bichiot BRD</Link></div>
     </div>
   </div>
 </section>

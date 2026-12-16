@@ -60,11 +60,11 @@ export default function Catalog({ items }) {
             <div className="show-slide" key={m.id} aria-roledescription="modelo" aria-label={`${i + 1} de ${items.length}: ${m.name}`}>
               <article className={`model${i === cur ? ' on' : ''}`} onClick={() => i !== cur && go(i)}>
                 <div className="model-stage">
-                  <span className="tag">Modelo de ejemplo</span>
+                  <span className="tag">{m.cat === 'gateway' ? 'Gateway' : 'Accesorio'}</span>
                   <Slot src={m.src} alt={m.name} label="Render del modelo" path={m.img} art={art[m.kind]} />
                 </div>
                 <div className="body">
-                  <h3>{m.name}</h3>
+                  <h3>{m.name.replace('isOnDu ', '')}</h3>
                   <span className="for">Para {m.for.toLowerCase()}</span>
                   <p>{m.text}</p>
                   <ul className="chips">{m.specs.map((s) => <li key={s}>{s}</li>)}</ul>

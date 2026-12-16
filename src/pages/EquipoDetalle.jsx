@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import Seo from '../components/Seo.jsx'
 import PageHead from '../components/PageHead.jsx'
 import Slot from '../components/Slot.jsx'
+import ProductMedia from '../components/ProductMedia.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import NotFound from './NotFound.jsx'
 import { models, uses } from '../data/content.js'
@@ -19,28 +20,46 @@ export default function EquipoDetalle() {
   return (
     <>
       <Seo title={`${m.name}: ficha técnica`} description={`${m.name}, ${m.for.toLowerCase()}. ${m.text} Especificaciones, compatibilidad y servicios.`} />
-      <PageHead crumbs={[['/equipos', 'Equipos'], [`/equipos/${m.id}`, m.name]]} title={m.name} lead={m.text}>
-        <span className="todo">Ficha de ejemplo · datos a confirmar</span>
-      </PageHead>
+      <PageHead crumbs={[['/equipos', 'Equipos'], [`/equipos/${m.id}`, m.name]]} title={m.name} lead={m.text} />
+
+      {m.src && (
+        <section className="band pdp-gal" data-rail="Galería" aria-label={`Fotos y modelo 3D del ${m.name}`}>
+          <div className="wrap"><ProductMedia key={m.id} m={m} /></div>
+        </section>
+      )}
 
       <section className="band">
-        <div className="wrap pdp">
-          <Slot className="pdp-img" src={m.src} alt={m.name} label="Render del modelo" path={m.img} art={art[m.kind]} />
+        <div className={`wrap pdp${m.src ? ' pdp-text' : ''}`}>
+          {!m.src && <Slot className="pdp-img" src={m.src} alt={m.name} label="Render del modelo" path={m.img} art={art[m.kind]} />}
           <div className="pdp-info">
             <h2>Para qué sirve</h2>
             <ul className="ticks">{m.purpose.map((p) => <li key={p}>{p}</li>)}</ul>
+            {m.note && <p className="note">{m.note}</p>}
             <p className="uses">Se usa en {m.uses.map((u, k) => <span key={u}>{k ? ', ' : ''}<Link to={`/soluciones#${u}`}>{uses.find((x) => x.id === u).label.toLowerCase()}</Link></span>)}.</p>
+          </div>
+          {m.src && (
+            <aside className="pdp-card">
+              <p className="pdp-for">{m.for}</p>
+              <ul className="pdp-keys">{m.specs.map((s) => <li key={s}>{s}</li>)}</ul>
+              <div className="ctas">
+                <Link className="btn pri" to="/contacto">Pedí una cotización</Link>
+                {m.datasheet && <a className="btn ghost" href={`/${m.datasheet}`} download>Descargar hoja de datos (PDF)</a>}
+                <a className="btn ghost" href="#especificaciones">Ver especificaciones</a>
+              </div>
+            </aside>
+          )}
+          {!m.src && (
             <div className="ctas">
               <Link className="btn pri" to="/contacto">Pedí una cotización</Link>
               <button className="btn ghost" type="button" disabled title="La hoja de datos todavía no está disponible">Hoja de datos (PDF) · pronto</button>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
       <section className="band paper" id="especificaciones">
         <div className="wrap">
-          <div className="head"><h2>Especificaciones</h2><p>Valores de ejemplo hasta publicar la hoja de datos oficial.</p></div>
+          <div className="head"><h2>Especificaciones</h2><p>Valores típicos de funcionamiento. El detalle completo está en la hoja de datos.</p></div>
           <div className="specgrid">
             {m.groups.map(([g, rows]) => (
               <table className="spec" key={g}>

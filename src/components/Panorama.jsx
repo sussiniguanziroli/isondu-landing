@@ -60,7 +60,7 @@ function PanSlide({ it, i, n, p, on, onFocus }) {
       <m.div className="pan-copy" style={{ opacity: tO, y: tY }}>
         <span className="pan-n" aria-hidden="true">{pad(i + 1)}</span>
         <span className="for">Para {it.for.toLowerCase()}</span>
-        <h2>{it.name}</h2>
+        <h2>{short(it.name)}</h2>
         <p>{it.text}</p>
         <ul className="chips">{it.specs.map((s) => <li key={s}>{s}</li>)}</ul>
         <Link className="btn pri" to={`/equipos/${it.id}`} tabIndex={on ? 0 : -1}>Ver ficha técnica <span aria-hidden="true">→</span></Link>

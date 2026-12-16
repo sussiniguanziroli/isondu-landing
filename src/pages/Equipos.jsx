@@ -11,11 +11,13 @@ import { models, uses } from '../data/content.js'
 
 // Filas de la tabla comparativa: se arman con las especificaciones de cada modelo.
 const ROWS = [
+  ['Tipo', (m) => (m.cat === 'gateway' ? 'Gateway' : 'Accesorio')],
   ['Para', (m) => m.for],
   ['Formato', (m) => find(m, 'Formato')],
-  ['Conexión', (m) => find(m, 'Conexión a internet') || find(m, 'Conexión') || find(m, 'Salida')],
-  ['Alimentación', (m) => find(m, 'Alimentación') || 'Desde el tablero'],
-  ['Temperatura de uso', (m) => find(m, 'Temperatura de uso')],
+  ['Se comunica por', (m) => find(m, 'Bus de campo') || find(m, 'Bus') || find(m, 'Salida')],
+  ['Sube los datos por', (m) => [find(m, 'Red cableada') && 'Ethernet', find(m, 'Inalámbrica') && find(m, 'Inalámbrica').split(' y ')[0]].filter(Boolean).join(' o ') || 'A través de un gateway'],
+  ['Guarda historial', (m) => find(m, 'Registro de datos') || (m.cat === 'gateway' ? '' : '—')],
+  ['Alimentación', (m) => find(m, 'Entrada') || find(m, 'Tensión')],
 ]
 function find(m, label) {
   for (const [, rows] of m.groups) for (const [k, v] of rows) if (k === label) return v
@@ -47,10 +49,8 @@ export default function Equipos() {
 
   return (
     <>
-      <Seo title="Equipos" description="Gateways, módulos de maniobra y medidores isOnDu para casas, plantas y cooperativas eléctricas. Compará modelos y mirá la ficha técnica de cada uno." />
-      <PageHead crumbs={[['/equipos', 'Equipos']]} title="Un equipo para cada tablero" lead="Todos usan la misma app. Elegí dónde lo vas a usar y recorré los modelos que sirven para eso.">
-        <span className="todo">Modelos, datos y renders de ejemplo</span>
-      </PageHead>
+      <Seo title="Equipos" description="Gateways Bichiot y accesorios isOnDu (llave con corte remoto y multimedidor trifásico) para casas, plantas y cooperativas eléctricas. Compará modelos y descargá la ficha técnica." />
+      <PageHead crumbs={[['/equipos', 'Equipos']]} title="Un equipo para cada tablero" lead="Un gateway Bichiot lee tus equipos y sube los datos a la app. La llave y el multimedidor se suman para cortar y medir. Elegí dónde lo vas a usar." />
 
       {rich ? <Panorama key={use} items={items} filter={filter} /> : (
         <section className="band deep cat" aria-label="Recorrido de modelos">

@@ -1,48 +1,52 @@
-// Contenido de ejemplo para Catálogo, Servicios y Quiénes somos.
-// Todo es PLACEHOLDER: modelos, textos, nombres y roles se reemplazan cuando estén definidos.
+// Catálogo isOnDu: gateways Bichiot y accesorios (llave y multimedidor).
+// Fuente de la web y de los datasheets PDF (scripts/datasheets.mjs lee este mismo archivo).
+// Datos relevados el 16/12/2026 de los equipos reales y sus hojas de datos; los pendientes
+// están en diseño/equipos-originales/<equipo>/ficha.md.
 //
-// Especificaciones: también son de ejemplo hasta tener las hojas de datos reales.
-//
-// Imágenes: guardá el archivo en public/ con la ruta de `img` (por ejemplo public/catalogo/isondu-mini.png)
-// y poné src: '/catalogo/isondu-mini.png'. Mientras src sea null se muestra el placeholder con la ruta sugerida.
+// cat: 'gateway' | 'accesorio'.
+// src: foto realista (fondo transparente) para el slider y la ficha. views: fotos de cada lado.
+// model3d: modelo GLB para el visor 3D de la ficha (model3dFront: ángulo en grados en el que se ve el frente). datasheet: PDF en public/ (lo genera scripts/datasheets.mjs).
+// Las ilustraciones vectoriales quedan en public/catalogo/ (svg).
 
 export const models = [
   {
-    "id": "mini",
-    "kind": "din1",
-    "for": "Hogar y comercios",
-    "name": "isOnDu Mini",
-    "text": "Para un tablero de casa o local. Lee consumo y tensión y te avisa si se corta la luz.",
+    "id": "bichiot-bch",
+    "cat": "gateway",
+    "kind": "bch",
+    "code": "BCH",
+    "for": "Plantas, industrias e instalaciones grandes",
+    "name": "isOnDu Bichiot BCH",
+    "text": "El gateway más potente. Lee hasta 4 equipos por Modbus, guarda el historial en una tarjeta microSD y se conecta por cable de red o Wi‑Fi 6.",
     "specs": [
-      "1 módulo DIN",
-      "Wi‑Fi",
-      "Mono o trifásico"
+      "Ethernet con PoE",
+      "Wi‑Fi 6",
+      "Registro en microSD"
     ],
-    "img": "catalogo/isondu-mini.png",
-    "src": null,
     "uses": [
-      "casa"
+      "planta",
+      "coop"
     ],
     "purpose": [
-      "Ver el consumo de la casa o el local en vivo",
-      "Aviso si se corta la luz mientras no estás",
-      "Historial para comparar mes a mes"
+      "Leer medidores, llaves y otros equipos por Modbus RTU (hasta 4)",
+      "Guardar el historial en microSD aunque se corte internet",
+      "Subir los datos a la plataforma isOnDu por Ethernet o Wi‑Fi 6",
+      "Ejecutar las órdenes de maniobra que mandás desde la app"
     ],
     "groups": [
       [
-        "Eléctrico",
+        "Procesamiento",
         [
           [
-            "Alimentación",
-            "220 V CA"
+            "Procesador",
+            "Doble núcleo RISC‑V, hasta 360 MHz"
           ],
           [
-            "Medición",
-            "Monofásica o trifásica"
+            "Memoria",
+            "32 MB PSRAM + 32 MB flash"
           ],
           [
-            "Consumo propio",
-            "Menos de 2 W"
+            "Registro de datos",
+            "Tarjeta microSD"
           ]
         ]
       ],
@@ -50,8 +54,20 @@ export const models = [
         "Comunicación",
         [
           [
-            "Conexión",
-            "Wi‑Fi 2,4 GHz"
+            "Red cableada",
+            "Ethernet 10/100 (RJ45) con PoE"
+          ],
+          [
+            "Inalámbrica",
+            "Wi‑Fi 6 (2,4 GHz) y Bluetooth 5 LE"
+          ],
+          [
+            "Bus de campo",
+            "Modbus RTU (RS‑485)"
+          ],
+          [
+            "Equipos por gateway",
+            "Hasta 4"
           ],
           [
             "Actualizaciones",
@@ -60,86 +76,11 @@ export const models = [
         ]
       ],
       [
-        "Montaje",
+        "Alimentación",
         [
           [
-            "Formato",
-            "1 módulo DIN"
-          ],
-          [
-            "Dimensiones",
-            "18 × 90 × 65 mm"
-          ]
-        ]
-      ],
-      [
-        "Ambiente",
-        [
-          [
-            "Temperatura de uso",
-            "−10 a 50 °C"
-          ]
-        ]
-      ]
-    ],
-    "works": [
-      "meter"
-    ],
-    "services": [
-      "Instalación y puesta en marcha",
-      "Monitoreo y alarmas"
-    ]
-  },
-  {
-    "id": "gateway",
-    "kind": "din2",
-    "for": "Plantas e industrias",
-    "name": "isOnDu Gateway",
-    "text": "Lee todos los medidores del tablero por Modbus y manda los datos a la app cada pocos segundos.",
-    "specs": [
-      "2 módulos DIN",
-      "Ethernet y Wi‑Fi",
-      "Hasta 32 medidores"
-    ],
-    "img": "catalogo/isondu-gateway.png",
-    "src": null,
-    "uses": [
-      "planta",
-      "coop"
-    ],
-    "purpose": [
-      "Leer todos los medidores del tablero por Modbus",
-      "Mandar los datos a la app cada pocos segundos",
-      "Ejecutar las órdenes de maniobra que mandás desde la app"
-    ],
-    "groups": [
-      [
-        "Eléctrico",
-        [
-          [
-            "Alimentación",
-            "24 V CC o 220 V CA"
-          ],
-          [
-            "Consumo propio",
-            "Menos de 4 W"
-          ]
-        ]
-      ],
-      [
-        "Comunicación",
-        [
-          [
-            "Puertos",
-            "2 × RS‑485 (Modbus RTU), Ethernet"
-          ],
-          [
-            "Conexión a internet",
-            "Ethernet o Wi‑Fi"
-          ],
-          [
-            "Medidores por equipo",
-            "Hasta 32"
+            "Entrada",
+            "5 V por USB‑C, o PoE por el cable de red"
           ]
         ]
       ],
@@ -148,153 +89,95 @@ export const models = [
         [
           [
             "Formato",
-            "2 módulos DIN"
+            "Placa electrónica, para montar dentro de gabinete"
           ],
           [
             "Dimensiones",
-            "36 × 90 × 65 mm"
-          ]
-        ]
-      ],
-      [
-        "Ambiente",
-        [
-          [
-            "Temperatura de uso",
-            "−20 a 60 °C"
-          ],
-          [
-            "Protección",
-            "IP20 (dentro del tablero)"
+            "68 × 55 mm"
           ]
         ]
       ]
     ],
     "works": [
-      "io",
-      "meter"
+      "multimedidor-yvy",
+      "llave-tendy"
     ],
     "services": [
       "Instalación y puesta en marcha",
       "Monitoreo y alarmas",
       "Telecontrol"
-    ]
+    ],
+    "img": "equipos/bichiot-bch/foto.webp",
+    "src": "/equipos/bichiot-bch/foto.webp",
+    "datasheet": "datasheets/bichiot-bch.pdf",
+    "views": [
+      {
+        "label": "Frente",
+        "src": "/equipos/bichiot-bch/frente.webp"
+      },
+      {
+        "label": "Lado izquierdo",
+        "src": "/equipos/bichiot-bch/izquierda.webp"
+      },
+      {
+        "label": "Dorso",
+        "src": "/equipos/bichiot-bch/dorso.webp"
+      },
+      {
+        "label": "Lado derecho",
+        "src": "/equipos/bichiot-bch/derecha.webp"
+      }
+    ],
+    "model3d": "/equipos/bichiot-bch/modelo.glb",
+    "model3dFront": 90
   },
   {
-    "id": "g4",
-    "kind": "din4g",
-    "for": "Cooperativas y sitios remotos",
-    "name": "isOnDu Gateway 4G",
-    "text": "Para donde no llega internet. Se conecta por red celular y sigue andando si se corta la energía.",
+    "id": "bichiot-bcp",
+    "cat": "gateway",
+    "kind": "bcp",
+    "code": "BCP",
+    "for": "Instalaciones que necesitan operar en el lugar",
+    "name": "isOnDu Bichiot BCP",
+    "text": "Todo lo del BCH más una pantalla táctil de 4,3\" para ver los datos en tiempo real y dar marcha o parada desde el tablero.",
     "specs": [
-      "4G LTE",
-      "Gabinete IP65",
-      "Batería de respaldo"
+      "Pantalla táctil 4,3\"",
+      "RS‑485 y CAN",
+      "2 entradas · 2 salidas"
     ],
-    "img": "catalogo/isondu-gateway-4g.png",
-    "src": null,
-    "uses": [
-      "coop",
-      "planta"
-    ],
-    "purpose": [
-      "Conectar sitios donde no llega internet",
-      "Seguir midiendo y avisando si se corta la energía",
-      "Vigilar reconectadores y capacitores de toda la red"
-    ],
-    "groups": [
-      [
-        "Eléctrico",
-        [
-          [
-            "Alimentación",
-            "12–24 V CC o 220 V CA"
-          ],
-          [
-            "Respaldo",
-            "Batería interna, hasta 4 h"
-          ]
-        ]
-      ],
-      [
-        "Comunicación",
-        [
-          [
-            "Conexión a internet",
-            "4G LTE con antena externa"
-          ],
-          [
-            "Puertos",
-            "2 × RS‑485, Ethernet"
-          ]
-        ]
-      ],
-      [
-        "Montaje",
-        [
-          [
-            "Formato",
-            "Gabinete propio para poste o pared"
-          ],
-          [
-            "Protección",
-            "IP65"
-          ]
-        ]
-      ],
-      [
-        "Ambiente",
-        [
-          [
-            "Temperatura de uso",
-            "−20 a 65 °C"
-          ]
-        ]
-      ]
-    ],
-    "works": [
-      "io",
-      "meter"
-    ],
-    "services": [
-      "Instalación y puesta en marcha",
-      "Monitoreo y alarmas",
-      "Telecontrol"
-    ]
-  },
-  {
-    "id": "io",
-    "kind": "io",
-    "for": "Maniobras remotas",
-    "name": "isOnDu Módulo E/S",
-    "text": "Se suma al Gateway y te deja abrir, cerrar, dar marcha y parada desde la app.",
-    "specs": [
-      "4 salidas a relé",
-      "4 entradas",
-      "Se suma al Gateway"
-    ],
-    "img": "catalogo/isondu-modulo-es.png",
-    "src": null,
     "uses": [
       "planta",
       "coop"
     ],
     "purpose": [
-      "Abrir y cerrar reconectadores desde la app",
-      "Dar marcha y parada a motores",
-      "Conectar y desconectar etapas de capacitores"
+      "Ver corriente, potencia y energía en vivo, en el tablero",
+      "Operar los equipos desde la pantalla (marcha, parada, maniobras)",
+      "Registrar datos y subirlos a la plataforma isOnDu",
+      "Leer equipos por Modbus RTU y señales digitales del tablero"
     ],
     "groups": [
+      [
+        "Pantalla",
+        [
+          [
+            "Tamaño",
+            "4,3\" IPS, 800 × 480"
+          ],
+          [
+            "Táctil",
+            "Capacitiva, 5 puntos"
+          ]
+        ]
+      ],
       [
         "Entradas y salidas",
         [
           [
-            "Salidas",
-            "4 a relé, 5 A"
+            "Entradas digitales",
+            "2, aisladas, 5–36 V"
           ],
           [
-            "Entradas",
-            "4 digitales"
+            "Salidas digitales",
+            "2, aisladas, 5–36 V, 450 mA"
           ]
         ]
       ],
@@ -302,8 +185,33 @@ export const models = [
         "Comunicación",
         [
           [
-            "Conexión",
-            "Bus al Gateway"
+            "Bus de campo",
+            "RS‑485 (Modbus RTU) y CAN"
+          ],
+          [
+            "Inalámbrica",
+            "Wi‑Fi 2,4 GHz y Bluetooth 5 LE"
+          ],
+          [
+            "Otros",
+            "I²C, USB‑C"
+          ],
+          [
+            "Registro de datos",
+            "Tarjeta microSD"
+          ],
+          [
+            "Reloj",
+            "RTC con batería"
+          ]
+        ]
+      ],
+      [
+        "Alimentación",
+        [
+          [
+            "Entrada",
+            "7–36 V CC por bornera"
           ]
         ]
       ],
@@ -312,7 +220,11 @@ export const models = [
         [
           [
             "Formato",
-            "2 módulos DIN"
+            "Caja plástica con bornera trasera"
+          ],
+          [
+            "Dimensiones",
+            "116 × 79 mm (frente)"
           ]
         ]
       ],
@@ -321,42 +233,297 @@ export const models = [
         [
           [
             "Temperatura de uso",
-            "−20 a 60 °C"
+            "0 a 65 °C"
           ]
         ]
       ]
     ],
     "works": [
-      "gateway",
-      "g4"
+      "multimedidor-yvy",
+      "llave-tendy"
     ],
     "services": [
-      "Telecontrol",
-      "Soporte y mantenimiento"
-    ]
+      "Instalación y puesta en marcha",
+      "Monitoreo y alarmas",
+      "Telecontrol"
+    ],
+    "img": "equipos/bichiot-bcp/foto.webp",
+    "src": "/equipos/bichiot-bcp/foto.webp",
+    "datasheet": "datasheets/bichiot-bcp.pdf",
+    "views": [
+      {
+        "label": "Frente",
+        "src": "/equipos/bichiot-bcp/frente.webp"
+      },
+      {
+        "label": "Lado izquierdo",
+        "src": "/equipos/bichiot-bcp/izquierda.webp"
+      },
+      {
+        "label": "Dorso",
+        "src": "/equipos/bichiot-bcp/dorso.webp"
+      },
+      {
+        "label": "Lado derecho",
+        "src": "/equipos/bichiot-bcp/derecha.webp"
+      }
+    ],
+    "model3d": "/equipos/bichiot-bcp/modelo.glb",
+    "model3dFront": 90
   },
   {
-    "id": "meter",
-    "kind": "meter",
-    "for": "Tableros sin medidor",
-    "name": "Medidor iM3",
-    "text": "Para tableros que todavía no tienen un medidor con comunicación. Lo dejamos instalado y leyendo.",
+    "id": "bichiot-brd",
+    "cat": "gateway",
+    "kind": "brd",
+    "code": "BRD",
+    "for": "Casas, comercios y tableros chicos",
+    "name": "isOnDu Bichiot BRD",
+    "text": "El gateway más simple y económico. Va en riel DIN, lee los medidores por Modbus y manda los datos a la plataforma por Wi‑Fi.",
     "specs": [
-      "Trifásico",
-      "Clase 0,5",
+      "Riel DIN",
+      "Wi‑Fi",
+      "RS‑485 y CAN"
+    ],
+    "uses": [
+      "casa",
+      "planta"
+    ],
+    "purpose": [
+      "Leer medidores y llaves por Modbus RTU",
+      "Mandar los datos a la plataforma isOnDu por Wi‑Fi",
+      "Ejecutar cortes remotos junto con la Llave Tendy"
+    ],
+    "groups": [
+      [
+        "Comunicación",
+        [
+          [
+            "Bus de campo",
+            "RS‑485 aislado (Modbus RTU) y CAN aislado"
+          ],
+          [
+            "Inalámbrica",
+            "Wi‑Fi 2,4 GHz y Bluetooth 5 LE"
+          ],
+          [
+            "Antena",
+            "Externa (conector SMA)"
+          ],
+          [
+            "Registro de datos",
+            "No (envía en línea)"
+          ],
+          [
+            "Actualizaciones",
+            "A distancia"
+          ]
+        ]
+      ],
+      [
+        "Alimentación",
+        [
+          [
+            "Entrada",
+            "7–36 V CC por bornera, o 5 V por USB‑C"
+          ]
+        ]
+      ],
+      [
+        "Montaje",
+        [
+          [
+            "Formato",
+            "Gabinete para riel DIN"
+          ],
+          [
+            "Dimensiones",
+            "91,6 × 23,3 × 58,7 mm"
+          ]
+        ]
+      ],
+      [
+        "Indicadores",
+        [
+          [
+            "LEDs",
+            "Alimentación, RS‑485 y CAN"
+          ]
+        ]
+      ]
+    ],
+    "works": [
+      "multimedidor-yvy",
+      "llave-tendy"
+    ],
+    "services": [
+      "Instalación y puesta en marcha",
+      "Monitoreo y alarmas",
+      "Telecontrol"
+    ],
+    "img": "equipos/bichiot-brd/foto.webp",
+    "src": "/equipos/bichiot-brd/foto.webp",
+    "datasheet": "datasheets/bichiot-brd.pdf",
+    "views": [
+      {
+        "label": "Frente",
+        "src": "/equipos/bichiot-brd/frente.webp"
+      },
+      {
+        "label": "Lado izquierdo",
+        "src": "/equipos/bichiot-brd/izquierda.webp"
+      },
+      {
+        "label": "Dorso",
+        "src": "/equipos/bichiot-brd/dorso.webp"
+      },
+      {
+        "label": "Lado derecho",
+        "src": "/equipos/bichiot-brd/derecha.webp"
+      }
+    ],
+    "model3d": "/equipos/bichiot-brd/modelo.glb",
+    "model3dFront": 270
+  },
+  {
+    "id": "llave-tendy",
+    "cat": "accesorio",
+    "kind": "tendy",
+    "code": "Tendy",
+    "for": "Corte remoto de un circuito",
+    "name": "Llave isOnDu Tendy",
+    "text": "Llave térmica con comando por Modbus. Junto con un Bichiot, te deja cortar y volver a dar la luz de un circuito desde la app.",
+    "specs": [
+      "1P+N · C16",
+      "Modbus RTU",
+      "Mide el circuito"
+    ],
+    "uses": [
+      "casa",
+      "planta",
+      "coop"
+    ],
+    "purpose": [
+      "Cortar y reponer un circuito desde la app, a través de un Bichiot",
+      "Proteger por sobrecarga, cortocircuito y sobre/subtensión",
+      "Medir tensión, corriente y energía del circuito"
+    ],
+    "groups": [
+      [
+        "Protección",
+        [
+          [
+            "Polos",
+            "1P+N"
+          ],
+          [
+            "Corriente nominal",
+            "16 A, curva C"
+          ],
+          [
+            "Poder de corte",
+            "6 kA"
+          ],
+          [
+            "Protecciones",
+            "Sobrecarga, cortocircuito, sobretensión y subtensión"
+          ],
+          [
+            "Norma",
+            "IEC/EN 60898‑1"
+          ]
+        ]
+      ],
+      [
+        "Eléctrico",
+        [
+          [
+            "Tensión",
+            "230 V CA, 50 Hz"
+          ]
+        ]
+      ],
+      [
+        "Comunicación",
+        [
+          [
+            "Bus",
+            "RS‑485, Modbus RTU"
+          ],
+          [
+            "Maniobra",
+            "Apertura y cierre remotos, cierre en ≤ 3 s"
+          ],
+          [
+            "Modos",
+            "Automático (remoto) y manual"
+          ]
+        ]
+      ],
+      [
+        "Montaje",
+        [
+          [
+            "Formato",
+            "Riel DIN"
+          ]
+        ]
+      ]
+    ],
+    "works": [
+      "bichiot-brd",
+      "bichiot-bch",
+      "bichiot-bcp"
+    ],
+    "services": [
+      "Instalación y puesta en marcha",
+      "Telecontrol"
+    ],
+    "img": "equipos/llave-tendy/foto.webp",
+    "src": "/equipos/llave-tendy/foto.webp",
+    "datasheet": "datasheets/llave-tendy.pdf",
+    "views": [
+      {
+        "label": "Frente",
+        "src": "/equipos/llave-tendy/frente.webp"
+      },
+      {
+        "label": "Lado izquierdo",
+        "src": "/equipos/llave-tendy/izquierda.webp"
+      },
+      {
+        "label": "Dorso",
+        "src": "/equipos/llave-tendy/dorso.webp"
+      },
+      {
+        "label": "Lado derecho",
+        "src": "/equipos/llave-tendy/derecha.webp"
+      }
+    ],
+    "model3d": "/equipos/llave-tendy/modelo.glb",
+    "model3dFront": 270
+  },
+  {
+    "id": "multimedidor-yvy",
+    "cat": "accesorio",
+    "kind": "yvy",
+    "code": "Yvy",
+    "for": "Medición trifásica del tablero",
+    "name": "Multimedidor isOnDu Yvy",
+    "text": "Medidor trifásico de energía con salida Modbus. Un Bichiot lo lee, guarda los datos y los sube a la plataforma.",
+    "specs": [
+      "Trifásico 4 hilos",
+      "Hasta 80 A directo",
       "Modbus RTU"
     ],
-    "img": "catalogo/medidor-im3.png",
-    "src": null,
     "uses": [
       "planta",
       "casa",
       "coop"
     ],
     "purpose": [
-      "Medir tableros que no tienen medidor con comunicación",
-      "Tensión, corriente, potencia y energía por fase",
-      "Entregar los datos al Gateway por Modbus"
+      "Medir tensión, corriente, potencia y energía por fase",
+      "Energía activa y reactiva, en los dos sentidos",
+      "Entregar los datos a un Bichiot por Modbus RTU"
     ],
     "groups": [
       [
@@ -364,15 +531,31 @@ export const models = [
         [
           [
             "Tipo",
-            "Trifásico, 4 hilos"
+            "Trifásico, 4 hilos, conexión directa"
+          ],
+          [
+            "Tensión",
+            "3 × 220/380 V … 3 × 240/415 V"
+          ],
+          [
+            "Corriente",
+            "0,25–5 (80) A"
+          ],
+          [
+            "Frecuencia",
+            "50/60 Hz"
           ],
           [
             "Precisión",
-            "Clase 0,5"
+            "Clase B (EN 50470‑3), activa clase 1"
           ],
           [
             "Variables",
-            "V, I, kW, kVAr, kWh, factor de potencia"
+            "V, I, kW, kVAr, factor de potencia, kWh, kVArh"
+          ],
+          [
+            "Constante",
+            "400 imp/kWh"
           ]
         ]
       ],
@@ -382,6 +565,10 @@ export const models = [
           [
             "Salida",
             "RS‑485, Modbus RTU"
+          ],
+          [
+            "Velocidad",
+            "9600 bps (configurable)"
           ]
         ]
       ],
@@ -390,7 +577,11 @@ export const models = [
         [
           [
             "Formato",
-            "4 módulos DIN"
+            "4 módulos DIN, riel de 35 mm"
+          ],
+          [
+            "Pantalla",
+            "LCD con botones de navegación"
           ]
         ]
       ],
@@ -399,20 +590,44 @@ export const models = [
         [
           [
             "Temperatura de uso",
-            "−10 a 55 °C"
+            "−25 a 60 °C"
           ]
         ]
       ]
     ],
     "works": [
-      "gateway",
-      "g4",
-      "mini"
+      "bichiot-brd",
+      "bichiot-bch",
+      "bichiot-bcp"
     ],
     "services": [
       "Instalación y puesta en marcha",
+      "Monitoreo y alarmas",
       "Estudios de calidad de energía"
-    ]
+    ],
+    "img": "equipos/multimedidor-yvy/foto.webp",
+    "src": "/equipos/multimedidor-yvy/foto.webp",
+    "datasheet": "datasheets/multimedidor-yvy.pdf",
+    "views": [
+      {
+        "label": "Frente",
+        "src": "/equipos/multimedidor-yvy/frente.webp"
+      },
+      {
+        "label": "Lado izquierdo",
+        "src": "/equipos/multimedidor-yvy/izquierda.webp"
+      },
+      {
+        "label": "Dorso",
+        "src": "/equipos/multimedidor-yvy/dorso.webp"
+      },
+      {
+        "label": "Lado derecho",
+        "src": "/equipos/multimedidor-yvy/derecha.webp"
+      }
+    ],
+    "model3d": "/equipos/multimedidor-yvy/modelo.glb",
+    "model3dFront": 90
   }
 ]
 
