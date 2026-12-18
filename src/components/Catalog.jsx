@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import useEmblaCarousel from 'embla-carousel-react'
 import Slot from './Slot.jsx'
 import { art } from '../data/art.js'
+import Name from './Name.jsx'
 
 const pad = (n) => String(n).padStart(2, '0')
 const TWEEN = 0.5
@@ -64,11 +65,11 @@ export default function Catalog({ items }) {
                   <Slot src={m.src} alt={m.name} label="Render del modelo" path={m.img} art={art[m.kind]} />
                 </div>
                 <div className="body">
-                  <h3>{m.name.replace('isOnDu ', '')}</h3>
+                  <h3><Name>{m.name}</Name></h3>
                   <span className="for">Para {m.for.toLowerCase()}</span>
                   <p>{m.text}</p>
                   <ul className="chips">{m.specs.map((s) => <li key={s}>{s}</li>)}</ul>
-                  <Link className="more" to={`/equipos/${m.id}`} tabIndex={i === cur ? 0 : -1}>Ver ficha técnica <span aria-hidden="true">→</span></Link>
+                  <Link className="more" to={`/equipos/${m.id}`} tabIndex={i === cur ? 0 : -1}>Conocelo <span aria-hidden="true">→</span></Link>
                 </div>
               </article>
             </div>
@@ -83,7 +84,7 @@ export default function Catalog({ items }) {
             {items.map((m, i) => (
               <button key={m.id} type="button" className="thumb" aria-current={i === cur || undefined} aria-label={`Ver ${m.name}`} onClick={() => go(i)}>
                 <span className="thumb-art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: art[m.kind] }} />
-                <span className="thumb-t"><b>{m.name.replace('isOnDu ', '')}</b><small>{m.for}</small></span>
+                <span className="thumb-t"><b><Name>{m.name}</Name></b><small>{m.for}</small></span>
               </button>
             ))}
           </div>

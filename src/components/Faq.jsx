@@ -5,7 +5,7 @@ export default function Faq() {
   <div className="wrap">
     <div className="head"><h2>Preguntas rápidas</h2><p>Si te queda otra, escribinos o tocá el botón de ayuda en la app.</p></div>
     <div className="faq">
-      <details className="q"><summary>¿Tengo que cambiar mis medidores?</summary><p>No. El equipo lee los que ya tenés, siempre que tengan salida Modbus. Lo revisamos antes de instalar.</p></details>
+      <details className="q"><summary>¿Tengo que cambiar mis medidores?</summary><p>En la mayoría de los casos, no: el equipo lee los que ya tenés. Antes de instalar revisamos tu tablero y te decimos si hace falta sumar algo.</p></details>
       <details className="q"><summary>¿Puedo maniobrar equipos desde la app?</summary><p>Sí. Abrís y cerrás reconectadores, das marcha y parada a motores y conectás o desconectás etapas de capacitores. Cada orden pide confirmación y queda registrada.</p></details>
       <details className="q"><summary>¿Necesito internet en el tablero?</summary><p>Sí, Wi‑Fi o un cable de red. Si no llega la señal, te decimos cómo resolverlo.</p></details>
       <details className="q"><summary>¿Quién lo instala?</summary><p>Nuestro equipo, en una visita. Te dejamos la app configurada y te mostramos cómo usarla.</p></details>

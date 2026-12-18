@@ -24,12 +24,12 @@ export default function Device() {
       <h2>El equipo es chico y va en tu tablero</h2>
       <p style={{color:"var(--mut)",fontSize:"18px",marginTop:"14px"}}>Lo instalamos nosotros, al lado de tus medidores. No hace falta cambiar nada de lo que ya tenés.</p>
       <dl className="specs">
-        <dt>Tamaño</dt><dd>Como una térmica, en riel DIN</dd>
-        <dt>Lee</dt><dd>Medidores, reconectadores y bancos de capacitores</dd>
-        <dt>Se conecta</dt><dd>Por Wi‑Fi o cable de red</dd>
-        <dt>Actualizaciones</dt><dd>A distancia, sin visitas</dd>
+        <dt>Tamaño</dt><dd>Como una térmica, va en tu tablero</dd>
+        <dt>Se conecta a</dt><dd>Medidores, motores, reconectadores y bancos de capacitores, también los que ya tenés</dd>
+        <dt>Se conecta</dt><dd>Por Wi‑Fi o por cable de red</dd>
+        <dt>Actualizaciones</dt><dd>Se actualiza solo, sin visitas</dd>
       </dl>
-      <div className="ctas"><Link className="btn pri" to="/equipos">Ver todos los equipos</Link><Link className="btn ghost" to="/equipos/bichiot-brd">Ficha del Bichiot BRD</Link></div>
+      <div className="ctas"><Link className="btn pri" to="/equipos">Ver todos los equipos</Link><Link className="btn ghost" to="/equipos/bichiot-brd">Conocé el Bichiot Riel DIN</Link></div>
     </div>
   </div>
 </section>

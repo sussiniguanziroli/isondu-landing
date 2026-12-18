@@ -7,7 +7,7 @@ export const SCENES = {
   tool: () => (
     <ol className="sc-steps">
       <li data-done><b>Relevamiento</b><span>Martes 10:00 · tablero principal</span></li>
-      <li data-done><b>Instalación</b><span>Gateway + 3 medidores, 2 h</span></li>
+      <li data-done><b>Instalación</b><span>1 Bichiot + 3 medidores, 2 h</span></li>
       <li data-now><b>App configurada</b><span>Usuarios y alarmas listos</span></li>
     </ol>
   ),

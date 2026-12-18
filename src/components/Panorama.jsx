@@ -3,9 +3,10 @@ import { Link } from 'react-router'
 import { m, useMotionValueEvent, useScroll, useSpring, useTransform } from 'motion/react'
 import { art } from '../data/art.js'
 import { jumpTo } from '../scrollTo.js'
+import Name from './Name.jsx'
 
 const pad = (n) => String(n).padStart(2, '0')
-const short = (name) => name.replace('isOnDu ', '')
+const short = (name) => name
 
 // Recorrido panorámico de equipos: la sección queda anclada y el scroll vertical mueve una pista
 // horizontal de diapositivas a pantalla completa. Cada equipo tiene su nombre gigante de fondo
@@ -34,7 +35,7 @@ export default function Panorama({ items, filter }) {
           <span className="pan-count" aria-live="polite"><b>{pad(cur + 1)}</b> / {pad(n)}</span>
           <span className="pan-bar" aria-hidden="true"><m.i style={{ transform: bar }} /></span>
           <nav aria-label="Modelos">
-            {items.map((it, i) => <button key={it.id} type="button" aria-current={i === cur || undefined} onClick={() => go(i)}>{short(it.name)}</button>)}
+            {items.map((it, i) => <button key={it.id} type="button" aria-current={i === cur || undefined} onClick={() => go(i)}><Name>{it.name}</Name></button>)}
           </nav>
         </div>
       </div>
@@ -52,7 +53,7 @@ function PanSlide({ it, i, n, p, on, onFocus }) {
   const tY = useTransform(d, (v) => Math.abs(v) * 70)
   return (
     <li className="pan-slide" data-on={on || undefined} onFocus={onFocus} aria-roledescription="modelo" aria-label={`${i + 1} de ${n}: ${it.name}`}>
-      <m.span className="pan-word" style={{ x: word }} aria-hidden="true">{short(it.name)}</m.span>
+      <m.span className="pan-word" style={{ x: word }} aria-hidden="true"><Name>{it.name}</Name></m.span>
       <m.div className="pan-art" style={{ x: artX, scale: sc, rotateY: rot }}>
         {it.src ? <img src={it.src} alt={it.name} /> : <span className="pan-svg" aria-hidden="true" dangerouslySetInnerHTML={{ __html: art[it.kind] }} />}
         <span className="pan-floor" aria-hidden="true" />
@@ -60,10 +61,10 @@ function PanSlide({ it, i, n, p, on, onFocus }) {
       <m.div className="pan-copy" style={{ opacity: tO, y: tY }}>
         <span className="pan-n" aria-hidden="true">{pad(i + 1)}</span>
         <span className="for">Para {it.for.toLowerCase()}</span>
-        <h2>{short(it.name)}</h2>
+        <h2><Name>{it.name}</Name></h2>
         <p>{it.text}</p>
         <ul className="chips">{it.specs.map((s) => <li key={s}>{s}</li>)}</ul>
-        <Link className="btn pri" to={`/equipos/${it.id}`} tabIndex={on ? 0 : -1}>Ver ficha técnica <span aria-hidden="true">→</span></Link>
+        <Link className="btn pri" to={`/equipos/${it.id}`} tabIndex={on ? 0 : -1}>Conocelo <span aria-hidden="true">→</span></Link>
       </m.div>
     </li>
   )

@@ -10,7 +10,7 @@ export default function Support({ more }) {
         <div className="sb"><span>10:24</span><span>● ● ●</span></div>
         <div className="menu">
           <h4>¿En qué te ayudamos?</h4>
-          <p className="ctx">Desde: Unifilar · Planta Norte</p>
+          <p className="ctx">Desde: Tablero · Planta Norte</p>
           <div className="opt"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d6b48" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" /><path d="M18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z" /></svg></i><span><b>Asistente IA</b><small>Respuesta al instante</small></span></div>
           <div className="opt"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d6b48" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg></i><span><b>Hablar con soporte</b><small>En línea · lun a vie, 8 a 18 h</small></span></div>
           <div className="opt"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d6b48" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2" /><path d="M15 10l6-3v10l-6-3z" /></svg></i><span><b>Agendar videollamada</b><small>Elegís día y horario</small></span></div>

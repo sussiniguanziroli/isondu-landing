@@ -7,6 +7,7 @@ import CtaBand from '../components/CtaBand.jsx'
 import NotFound from './NotFound.jsx'
 import { models, uses } from '../data/content.js'
 import { art } from '../data/art.js'
+import Name from '../components/Name.jsx'
 
 export default function EquipoDetalle() {
   const { slug } = useParams()
@@ -19,8 +20,8 @@ export default function EquipoDetalle() {
 
   return (
     <>
-      <Seo title={`${m.name}: ficha técnica`} description={`${m.name}, ${m.for.toLowerCase()}. ${m.text} Especificaciones, compatibilidad y servicios.`} />
-      <PageHead crumbs={[['/equipos', 'Equipos'], [`/equipos/${m.id}`, m.name]]} title={m.name} lead={m.text} />
+      <Seo title={m.name} description={`${m.name}: ${m.text}`} />
+      <PageHead crumbs={[['/equipos', 'Equipos'], [`/equipos/${m.id}`, m.name]]} title={<Name>{m.name}</Name>} lead={m.text} />
 
       {m.src && (
         <section className="band pdp-gal" data-rail="Galería" aria-label={`Fotos y modelo 3D del ${m.name}`}>
@@ -44,7 +45,7 @@ export default function EquipoDetalle() {
               <div className="ctas">
                 <Link className="btn pri" to="/contacto">Pedí una cotización</Link>
                 {m.datasheet && <a className="btn ghost" href={`/${m.datasheet}`} download>Descargar hoja de datos (PDF)</a>}
-                <a className="btn ghost" href="#especificaciones">Ver especificaciones</a>
+                <a className="btn ghost" href="#especificaciones">Ver en detalle</a>
               </div>
             </aside>
           )}
@@ -59,7 +60,7 @@ export default function EquipoDetalle() {
 
       <section className="band paper" id="especificaciones">
         <div className="wrap">
-          <div className="head"><h2>Especificaciones</h2><p>Valores típicos de funcionamiento. El detalle completo está en la hoja de datos.</p></div>
+          <div className="head"><h2>En detalle</h2><p>Lo que hace, cómo se conecta y dónde va. La hoja de datos en PDF tiene todo junto para imprimir o compartir.</p></div>
           <div className="specgrid">
             {m.groups.map(([g, rows]) => (
               <table className="spec" key={g}>
@@ -76,7 +77,8 @@ export default function EquipoDetalle() {
           <div>
             <h2>Funciona con</h2>
             <ul className="rel">
-              {works.map((w) => <li key={w.id}><Link to={`/equipos/${w.id}`}><b>{w.name}</b><span>{w.for}</span></Link></li>)}
+              {works.map((w) => <li key={w.id}><Link to={`/equipos/${w.id}`}><b><Name>{w.name}</Name></b><span>{w.for}</span></Link></li>)}
+              {m.existing && <li className="rel-ext"><div><b>Y con lo que ya tenés</b><span>{m.existing}</span></div></li>}
             </ul>
           </div>
           <div>
@@ -87,13 +89,13 @@ export default function EquipoDetalle() {
           </div>
         </div>
         <nav className="wrap pager" aria-label="Otros modelos">
-          <Link to={`/equipos/${prev.id}`} rel="prev"><span aria-hidden="true">←</span> {prev.name}</Link>
+          <Link to={`/equipos/${prev.id}`} rel="prev"><span aria-hidden="true">←</span> <Name>{prev.name}</Name></Link>
           <Link to="/equipos">Todos los equipos</Link>
-          <Link to={`/equipos/${next.id}`} rel="next">{next.name} <span aria-hidden="true">→</span></Link>
+          <Link to={`/equipos/${next.id}`} rel="next"><Name>{next.name}</Name> <span aria-hidden="true">→</span></Link>
         </nav>
       </section>
 
-      <CtaBand title={`¿El ${m.name} va en tu tablero?`} text="Te lo confirmamos antes de instalar: revisamos tus medidores y la conexión disponible." label="Consultá por tu instalación" />
+      <CtaBand title={<>¿El <Name>{m.name}</Name> va en tu tablero?</>} text="Te lo confirmamos antes de instalar: revisamos tu tablero y cómo llega internet al lugar." label="Consultá por tu instalación" />
     </>
   )
 }

@@ -8,21 +8,20 @@ import Panorama from '../components/Panorama.jsx'
 import { useMedia } from '../motion.js'
 import CtaBand from '../components/CtaBand.jsx'
 import { models, uses } from '../data/content.js'
+import Name from '../components/Name.jsx'
 
 // Filas de la tabla comparativa: se arman con las especificaciones de cada modelo.
+// Filas de la tabla comparativa: salen del campo `compare` de cada modelo (en palabras simples, sin datos técnicos).
 const ROWS = [
-  ['Tipo', (m) => (m.cat === 'gateway' ? 'Gateway' : 'Accesorio')],
-  ['Para', (m) => m.for],
-  ['Formato', (m) => find(m, 'Formato')],
-  ['Se comunica por', (m) => find(m, 'Bus de campo') || find(m, 'Bus') || find(m, 'Salida')],
-  ['Sube los datos por', (m) => [find(m, 'Red cableada') && 'Ethernet', find(m, 'Inalámbrica') && find(m, 'Inalámbrica').split(' y ')[0]].filter(Boolean).join(' o ') || 'A través de un gateway'],
-  ['Guarda historial', (m) => find(m, 'Registro de datos') || (m.cat === 'gateway' ? '' : '—')],
-  ['Alimentación', (m) => find(m, 'Entrada') || find(m, 'Tensión')],
+  ['Qué es', (m) => (m.cat === 'gateway' ? 'Gateway' : 'Accesorio')],
+  ['Ideal para', (m) => m.for],
+  ['Dónde va', (m) => m.compare?.donde],
+  ['Se conecta a internet por', (m) => m.compare?.internet],
+  ['Guarda datos sin internet', (m) => m.compare?.historial],
+  ['Se conecta a equipos que ya tenés', (m) => m.compare?.existentes],
+  ['Equipos que maneja', (m) => m.compare?.equipos],
+  ['Pantalla', (m) => m.compare?.pantalla],
 ]
-function find(m, label) {
-  for (const [, rows] of m.groups) for (const [k, v] of rows) if (k === label) return v
-  return ''
-}
 
 export default function Equipos() {
   const [use, setUse] = useState('todos')
@@ -49,8 +48,8 @@ export default function Equipos() {
 
   return (
     <>
-      <Seo title="Equipos" description="Gateways Bichiot y accesorios isOnDu (llave con corte remoto y multimedidor trifásico) para casas, plantas y cooperativas eléctricas. Compará modelos y descargá la ficha técnica." />
-      <PageHead crumbs={[['/equipos', 'Equipos']]} title="Un equipo para cada tablero" lead="Un gateway Bichiot lee tus equipos y sube los datos a la app. La llave y el multimedidor se suman para cortar y medir. Elegí dónde lo vas a usar." />
+      <Seo title="Equipos" description="Equipos isOnDu para ver tu consumo y manejar tu tablero desde el celular: gateways Bichiot, la Llave Tendy para cortar la luz a distancia y el Multimedidor Yvy. Para casas, comercios, empresas y cooperativas." />
+      <PageHead crumbs={[['/equipos', 'Equipos']]} title="Un equipo para cada tablero" lead="El Bichiot es el gateway: se conecta a tus medidores, motores y reconectadores, incluso a los que ya tenés, y te manda todo a la app. La llave y el multimedidor se suman para cortar la luz a distancia y medir más." />
 
       {rich ? <Panorama key={use} items={items} filter={filter} /> : (
         <section className="band deep cat" aria-label="Recorrido de modelos">
@@ -65,12 +64,12 @@ export default function Equipos() {
         <div className="wrap">
           <div className="head">
             <h2>Compará los modelos</h2>
-            <p>Lo básico de cada uno en una tabla. El detalle completo está en su ficha técnica.</p>
+            <p>Lo que hace cada uno, en una tabla. Entrá a cada equipo para ver fotos y más detalle.</p>
           </div>
           <div className="cmp-scroll" tabIndex={0} role="region" aria-label="Tabla comparativa de modelos">
             <table className="cmp">
               <thead>
-                <tr><th scope="col"><span className="sr">Característica</span></th>{models.map((m) => <th key={m.id} scope="col"><Link to={`/equipos/${m.id}`}>{m.name}</Link></th>)}</tr>
+                <tr><th scope="col"><span className="sr">Característica</span></th>{models.map((m) => <th key={m.id} scope="col"><Link to={`/equipos/${m.id}`}><Name>{m.name}</Name></Link></th>)}</tr>
               </thead>
               <tbody>
                 {ROWS.map(([label, get]) => (

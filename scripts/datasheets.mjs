@@ -19,6 +19,7 @@ const FECHA = new Intl.DateTimeFormat('es-AR', { month: 'long', year: 'numeric' 
 const AÑO = new Date().getFullYear()
 
 const exists = (p) => access(p).then(() => true, () => false)
+const reg = (t) => t.replace(/®/g, '<sup style="font-size:.45em;vertical-align:super;line-height:0">®</sup>')
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const font = async (w) => (await readFile(join(root, `node_modules/@fontsource/manrope/files/manrope-latin-${w}-normal.woff2`))).toString('base64')
 
@@ -42,6 +43,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding-bot
 .hero{display:grid;grid-template-columns:78mm 1fr;gap:8mm;margin-top:6mm;align-items:stretch}
 .shot{border-radius:5mm;background:radial-gradient(60% 70% at 50% 60%,#2e5a3a 0,transparent 70%),#102818;display:grid;place-items:center;padding:4mm;min-height:62mm}
 .shot{overflow:hidden}.shot svg{width:100%;height:auto;max-height:70mm;transform:scale(1.5)}.shot img{width:100%;height:auto;max-height:66mm;object-fit:contain;filter:drop-shadow(0 4mm 5mm rgba(0,0,0,.45))}
+.mcode{margin-left:2.5mm;font:700 7pt Manrope;letter-spacing:.06em;color:#8a968d}
 .chip{display:inline-block;font:800 7.5pt Manrope;letter-spacing:.08em;text-transform:uppercase;color:#3d6b48;background:#eef4e2;border-radius:99px;padding:1.2mm 3mm}
 h1{font:800 22pt/1.08 Manrope;letter-spacing:-.02em;margin:3mm 0 1.5mm;color:#122e1c}
 .for{color:#5a675e;font-weight:700;margin:0 0 3mm}
@@ -74,8 +76,8 @@ footer b{color:#3d6b48}
 <section class="hero">
   <div class="shot">${img}</div>
   <div>
-    <span class="chip">${m.cat === 'gateway' ? 'Gateway' : 'Accesorio'}</span>
-    <h1>${esc(m.name)}</h1>
+    <span class="chip">${m.cat === 'gateway' ? 'Gateway' : 'Accesorio'}</span>${m.name.includes(m.code) ? '' : `<span class="mcode">Modelo ${esc(m.code)}</span>`}
+    <h1>${reg(esc(m.fullName || m.name))}</h1>
     <p class="for">Para ${esc(m.for.toLowerCase())}</p>
     <p class="lead">${esc(m.text)}</p>
     <ul class="hl">${m.specs.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
@@ -88,12 +90,12 @@ footer b{color:#3d6b48}
 ${m.groups.map(([g, rows]) => `<table><caption>${esc(g)}</caption><tbody>${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`).join('\n')}
 </section>
 <section class="rel">
-  <div><h2>Funciona con</h2><ul>${works.map((w) => `<li><b>${esc(w.name)}</b><span>${esc(w.for)}</span></li>`).join('')}</ul></div>
+  <div><h2>Funciona con</h2><ul>${works.map((w) => `<li><b>${reg(esc(w.fullName || w.name))}</b><span>${esc(w.for)}</span></li>`).join('')}${m.existing ? `<li><b>Y con lo que ya tenés</b><span>${esc(m.existing)}</span></li>` : ''}</ul></div>
   <div><h2>Servicios que lo acompañan</h2><ul>${svcs.map((s) => `<li><b>${esc(s.name)}</b><span>${esc(s.mode)}</span></li>`).join('')}</ul></div>
 </section>
 </main>
 <footer>
-  <span>© ${AÑO} <b>isOnDu</b>. Todos los derechos reservados. Los valores indicados son típicos y pueden variar según la versión del hardware suministrado. Las especificaciones pueden cambiar sin previo aviso. La instalación debe realizarla personal idóneo según la reglamentación eléctrica vigente.</span>
+  <span>© ${AÑO} <b>isOnDu</b>. Todos los derechos reservados. Los valores indicados son típicos y pueden variar según la versión del equipo entregado. Las especificaciones pueden cambiar sin previo aviso. La instalación debe realizarla personal idóneo según la reglamentación eléctrica vigente.</span>
   <span style="white-space:nowrap">${code} ${VERSION}</span>
 </footer>
 </div></body></html>`

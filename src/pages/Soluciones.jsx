@@ -5,6 +5,7 @@ import PageHead from '../components/PageHead.jsx'
 import Illustration from '../components/Illustration.jsx'
 import CtaBand from '../components/CtaBand.jsx'
 import { models } from '../data/content.js'
+import Name from '../components/Name.jsx'
 
 const CASOS = [
   {
@@ -74,7 +75,7 @@ export default function Soluciones() {
                   <ul className="ticks">{c.gets.map((g) => <li key={g}>{g}</li>)}</ul>
                   <dl className="sol-dl">
                     <dt>Equipos</dt>
-                    <dd>{eq.map((m, i) => <span key={m.id}>{i ? ' · ' : ''}<Link to={`/equipos/${m.id}`}>{m.name}</Link></span>)}</dd>
+                    <dd>{eq.map((m, i) => <span key={m.id}>{i ? ' · ' : ''}<Link to={`/equipos/${m.id}`}><Name>{m.name}</Name></Link></span>)}</dd>
                     <dt>Servicios</dt>
                     <dd><Link to="/servicios">{c.serv.join(' · ')}</Link></dd>
                   </dl>
