@@ -82,7 +82,7 @@ export const models = [
         [
           [
             "Dónde va",
-            "Dentro del tablero o de un gabinete"
+            "En el tablero, ocupa lo mismo que 4 térmicas (riel DIN)"
           ],
           [
             "Alimentación",
@@ -90,7 +90,7 @@ export const models = [
           ],
           [
             "Tamaño",
-            "68 × 55 mm"
+            "72 × 90 × 62 mm"
           ]
         ]
       ]
@@ -132,6 +132,10 @@ export const models = [
       {
         "label": "Lado derecho",
         "src": "/equipos/bichiot-bch/derecha.webp"
+      },
+      {
+        "label": "Arriba",
+        "src": "/equipos/bichiot-bch/arriba.webp"
       }
     ],
     "model3d": "/equipos/bichiot-bch/modelo.glb",
